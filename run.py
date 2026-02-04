@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description="MALRE Evaluation Framework Runner")
     parser.add_argument(
         "mode",
-        choices=["simulate", "validate", "calibrate", "all"],
+        choices=["simulate", "validate", "calibrate", "dashboard", "all"],
         help="Mode to run the ecosystem in"
     )
     parser.add_argument(
@@ -46,6 +46,16 @@ def main():
     elif args.mode == "calibrate":
         print(f"[*] Deriving statistical thresholds from training data...")
         run_calibration()
+
+    elif args.mode == "dashboard":
+        print("[*] Launching Academic Research Dashboard...")
+        import subprocess
+        try:
+            subprocess.run(["streamlit", "run", "dashboard.py"], check=True)
+        except KeyboardInterrupt:
+            print("\n[*] Dashboard closed.")
+        except Exception as e:
+            print(f"[!] Error launching dashboard: {e}")
 
     elif args.mode == "all":
         print("[*] RUNNING COMPLETE RESEARCH LIFECYCLE")
