@@ -1,0 +1,19 @@
+# Datasets
+*.parquet
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+build/
+dist/
+
+# System/IDE
+.vscode/
+.DS_Store
+
+# Temporary Research Logs
+validation_results.txt
+threshold_config.json

@@ -1,0 +1,6 @@
+{
+    "ct_src_dport_ltm": 6.0,
+    "ct_dst_sport_ltm": 2.0,
+    "spkts": 108.0,
+    "sbytes": 18994.0
+}

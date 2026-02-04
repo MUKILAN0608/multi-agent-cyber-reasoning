@@ -1,0 +1,8 @@
+{
+    "python.terminal.activateEnvInSelectedTerminal": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "terminal.integrated.env.windows": {
+        "PYTHONIOENCODING": "utf-8"
+    },
+    "files.encoding": "utf8"
+}

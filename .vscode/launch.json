@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run MALRE Evaluation",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run Reasoning Validation",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/validation.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
