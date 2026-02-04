@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description="MALRE Evaluation Framework Runner")
     parser.add_argument(
         "mode",
-        choices=["simulate", "validate", "calibrate", "dashboard", "all"],
+        choices=["simulate", "validate", "calibrate", "dashboard", "robustness", "all"],
         help="Mode to run the ecosystem in"
     )
     parser.add_argument(
@@ -47,6 +47,11 @@ def main():
         print(f"[*] Deriving statistical thresholds from training data...")
         run_calibration()
 
+    elif args.mode == "robustness":
+        print("[*] Running Swarm Robustness Analysis...")
+        from robustness import run_robustness_suite
+        run_robustness_suite(sample_size=args.samples)
+
     elif args.mode == "dashboard":
         print("[*] Launching Academic Research Dashboard...")
         import subprocess
@@ -60,11 +65,21 @@ def main():
     elif args.mode == "all":
         print("[*] RUNNING COMPLETE RESEARCH LIFECYCLE")
         print("-" * 40)
-        print("[1/3] Calibrating Multi-Agent Rules...")
+        print("[1/5] Calibrating Multi-Agent Rules...")
         run_calibration()
-        print(f"\n[2/3] Validating Logical Reasoning Accuracy ({args.samples} samples)...")
+
+        print(f"\n[2/5] Validating Logical Reasoning Accuracy ({args.samples} samples)...")
         run_validation(sample_size=args.samples)
-        print(f"\n[3/3] Launching Visual Evaluation Framework ({args.samples} samples)...")
+
+        print(f"\n[3/5] Executing Swarm Robustness Suite ({args.samples} samples)...")
+        from robustness import run_robustness_suite
+        run_robustness_suite(sample_size=args.samples)
+
+        print("\n[4/5] Generating Publication-Grade Figures...")
+        from generate_plots import generate_publication_plots
+        generate_publication_plots()
+
+        print(f"\n[5/5] Launching Visual Evaluation Framework ({args.samples} samples)...")
         run_simulation(sample_size=args.samples)
 
 if __name__ == "__main__":

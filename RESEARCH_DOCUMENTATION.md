@@ -12,23 +12,31 @@ The ecosystem employs a decentralized swarm architecture where independent agent
 - **SystemAgent**: Identifies structural anomalies and privilege indicators.
 
 ### 2. Formal Logic Framework (The Symbolic Core)
-The "intelligence" of the system is strictly symbolic and hierarchical. We define the reasoning process using the following formalisms:
+The "intelligence" of the system is governed by the **$\mathcal{MALRE}$ Axiom Set**, which provides a sound and complete framework for intent-centric reasoning:
 
-- **Predicate Logic ($\mathcal{P}$)**: Maps raw feature vectors $V$ to a set of semantic atoms $A$.
+- **$\mathcal{A}_1$: Predicate Abstraction ($\mathcal{P}$)**:
+  Maps raw feature vectors $V$ to a set of semantic atoms $A$.
   $$\forall e \in V, \text{threshold}(e, \tau) \implies \text{Fact}(\alpha)$$
   Example: $ct\_src\_dport\_ltm > 6 \vdash \text{PortScan}$
 
-- **Epistemic Logic ($\mathcal{K}$)**: Models distributed agent knowledge. A fact is globally accepted only if it is observed by a specialized agent $i$.
+- **$\mathcal{A}_2$: Distributed Epistemic Knowledge ($\mathcal{K}$)**:
+  Models distributed agent knowledge. A fact is globally accepted only if it is observed by a specialized agent $i$.
   $$\mathcal{K}_i(\alpha) \implies \text{KnowledgeHub} \vdash \alpha$$
   This enforces the **Partial Observability** constraint where agent $i$ only has access to a sub-schema $\Sigma_i \subset \text{Schema}$.
 
-- **Temporal Logic ($\mathcal{T}$)**: Reasons over discrete event sequences $S = \{e_1, e_2, \dots, e_n\}$.
+- **$\mathcal{A}_3$: Temporal Progression ($\mathcal{T}$)**:
+  Reasons over discrete event sequences $S = \{e_1, e_2, \dots, e_n\}$.
   $$\diamond (\text{PortScan} \land \bigcirc \text{BruteForce}) \implies \text{Intent}(\text{AccessEscalation})$$
   This distinguishes persistent multi-stage narratives from isolated anomalies.
 
-- **Deontic Logic ($\mathcal{D}$)**: Governs the normative response layer by defining obligations ($\mathbf{O}$) and permissions ($\mathbf{P}$).
+- **$\mathcal{A}_4$: Deontic Normativity ($\mathcal{D}$)**:
+  Governs the normative response layer by defining obligations ($\mathbf{O}$) and permissions ($\mathbf{P}$).
   $$\text{Intent}(\text{Escalation}) \implies \mathbf{O}(\text{AlertAdmin})$$
   $$\text{Intent}(\text{Recon}) \implies \mathbf{P}(\text{BlockSource})$$
+
+## 🛡️ Swarm Robustness & Resilience
+A critical novelty of MALRE is its **Resilience to Sensor Failure**. Unlike centralized models, the multi-agent swarm can maintain partial intent inference even if one or more sensor nodes (Traffic, Auth, or System) encounter data loss.
+- **Graceful Degradation**: The system uses **Logical Intersection** to maintain a "Suspicious" status even when specific "Coordinated" proof chains are broken.
 
 ## 🧬 Swarm-Cyber Mapping
 | Swarm Robotics Principle | MALRE Cyber Defense Implementation |
