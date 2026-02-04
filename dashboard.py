@@ -196,7 +196,7 @@ with tabs[2]:
             "Intent": ["Reconnaissance", "Access Attempt", "Privilege Abuse", "Coordinated Attack"],
             "Weight": [30, 25, 28, 17]
         })
-        fig12 = px.pie(df12, values="Weight", names="Intent", hole=0.4, color_discrete_sequence=px.colors.sequential.Deep)
+        fig12 = px.pie(df12, values="Weight", names="Intent", hole=0.4, color_discrete_sequence=px.colors.qualitative.Vivid)
         fig12.update_layout(template="plotly_dark")
         st.plotly_chart(fig12, use_container_width=True)
         st.caption("**Figure 12:** MALRE moves beyond binary detection to granular intent classification.")
